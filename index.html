@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière Studio — Capturing life's most beautiful moments. Award-winning photography for weddings, portraits, commercial, events, and fashion." />
+  <title>Lumière Studio — Fine Art Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     CUSTOM CURSOR
+══════════════════════════════════════════════ -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- ══════════════════════════════════════════════
+     PRELOADER
+══════════════════════════════════════════════ -->
+<div id="preloader" role="status" aria-live="polite">
+  <span class="preloader-logo">Lumière Studio</span>
+  <div class="preloader-spinner"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════════════ -->
+<div id="toast" role="status" aria-live="polite">
+  ✓ &nbsp;Thank you! Your message has been sent. We'll be in touch shortly.
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<header id="navbar" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Lumière Studio home">
+      <!-- Aperture SVG Logo -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="17" stroke="#c9a96e" stroke-width="1.5"/>
+        <circle cx="18" cy="18" r="8"  stroke="#c9a96e" stroke-width="1.5"/>
+        <!-- aperture blades -->
+        <line x1="18" y1="1"  x2="14" y2="10" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="35" y1="18" x2="26" y2="14" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="18" y1="35" x2="22" y2="26" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="1"  y1="18" x2="10" y2="22" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="30" y1="6"  x2="22" y2="13" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="30" y1="30" x2="23" y2="23" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="6"  y1="30" x2="14" y2="23" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="6"  y1="6"  x2="13" y2="13" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Lumière Studio
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+  <a href="#hero">Home</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-bg" role="img" aria-label="Beautiful photograph backdrop"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Fine Art Photography</span>
+      <h1>
+        Lumière Studio
+        <em>Capturing Life's Most Beautiful Moments</em>
+      </h1>
+      <p class="hero-tagline">Award-winning photography for life's most meaningful chapters</p>
+      <a href="#portfolio" class="btn-primary">View Our Work</a>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ─────────────────────────────── -->
+  <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="portfolio-title">Our Portfolio</h2>
+        <span class="gold-line" aria-hidden="true"></span>
+        <p>A curated collection of our finest work</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar reveal" role="group" aria-label="Filter portfolio by category">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Wedding">Wedding</button>
+        <button class="filter-btn" data-filter="Portrait">Portrait</button>
+        <button class="filter-btn" data-filter="Landscape">Landscape</button>
+        <button class="filter-btn" data-filter="Commercial">Commercial</button>
+        <button class="filter-btn" data-filter="Event">Event</button>
+        <button class="filter-btn" data-filter="Fashion">Fashion</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="portfolio-grid" role="list">
+
+        <article class="portfolio-item" data-category="Wedding" data-full="https://picsum.photos/1200/1600?random=10" role="listitem" tabindex="0" aria-label="Wedding photography">
+          <img src="https://picsum.photos/600/800?random=10" alt="Wedding photography — couple embracing" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Wedding</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Portrait" data-full="https://picsum.photos/1600/1200?random=11" role="listitem" tabindex="0" aria-label="Portrait photography">
+          <img src="https://picsum.photos/800/600?random=11" alt="Portrait photography — expressive studio portrait" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Portrait</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Landscape" data-full="https://picsum.photos/1200/1600?random=12" role="listitem" tabindex="0" aria-label="Landscape photography">
+          <img src="https://picsum.photos/600/800?random=12" alt="Landscape photography — sweeping natural scenery" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Landscape</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Commercial" data-full="https://picsum.photos/1600/1200?random=13" role="listitem" tabindex="0" aria-label="Commercial photography">
+          <img src="https://picsum.photos/800/600?random=13" alt="Commercial photography — product styled shoot" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Commercial</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Fashion" data-full="https://picsum.photos/1200/1600?random=14" role="listitem" tabindex="0" aria-label="Fashion photography">
+          <img src="https://picsum.photos/600/800?random=14" alt="Fashion photography — editorial styled shoot" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Fashion</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Event" data-full="https://picsum.photos/1600/1200?random=15" role="listitem" tabindex="0" aria-label="Event photography">
+          <img src="https://picsum.photos/800/600?random=15" alt="Event photography — vibrant gathering" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Event</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Wedding" data-full="https://picsum.photos/1200/1600?random=16" role="listitem" tabindex="0" aria-label="Wedding photography">
+          <img src="https://picsum.photos/600/800?random=16" alt="Wedding photography — ceremony moment" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Wedding</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Portrait" data-full="https://picsum.photos/1600/1200?random=17" role="listitem" tabindex="0" aria-label="Portrait photography">
+          <img src="https://picsum.photos/800/600?random=17" alt="Portrait photography — natural light portrait" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Portrait</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Landscape" data-full="https://picsum.photos/1200/1600?random=18" role="listitem" tabindex="0" aria-label="Landscape photography">
+          <img src="https://picsum.photos/600/800?random=18" alt="Landscape photography — golden hour scenery" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Landscape</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Fashion" data-full="https://picsum.photos/1600/1200?random=19" role="listitem" tabindex="0" aria-label="Fashion photography">
+          <img src="https://picsum.photos/800/600?random=19" alt="Fashion photography — high fashion editorial" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Fashion</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Commercial" data-full="https://picsum.photos/1200/1600?random=20" role="listitem" tabindex="0" aria-label="Commercial photography">
+          <img src="https://picsum.photos/600/800?random=20" alt="Commercial photography — brand photography" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Commercial</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="Event" data-full="https://picsum.photos/1600/1200?random=21" role="listitem" tabindex="0" aria-label="Event photography">
+          <img src="https://picsum.photos/800/600?random=21" alt="Event photography — corporate event coverage" loading="lazy" />
+          <div class="portfolio-overlay" aria-hidden="true">
+            <span class="category-label">Event</span>
+          </div>
+        </article>
+
+      </div><!-- /.portfolio-grid -->
+    </div>
+  </section>
+
+  <!-- ── LIGHTBOX ───────────────────────────────── -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button id="lb-close" aria-label="Close lightbox">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="1" y1="1" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="17" y1="1" x2="1"  y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="lb-prev" class="lb-btn" aria-label="Previous image">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polyline points="10,2 4,8 10,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="lightbox-img-wrap">
+      <img id="lb-img" src="" alt="Portfolio image enlarged" />
+      <p class="lightbox-caption" id="lb-caption"></p>
+    </div>
+    <button id="lb-next" class="lb-btn" aria-label="Next image">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polyline points="6,2 12,8 6,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── ABOUT ──────────────────────────────────── -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-img-wrap reveal-left">
+          <img
+            class="about-img"
+            src="https://picsum.photos/400/400?random=30"
+            alt="Lead photographer at Lumière Studio"
+            loading="lazy"
+          />
+          <div class="about-img-deco" aria-hidden="true"></div>
+        </div>
+        <div class="about-content reveal-right">
+          <h2 id="about-title">About Lumière Studio</h2>
+          <span class="gold-line" style="margin:0 0 24px;" aria-hidden="true"></span>
+          <p>
+            Founded in 2013, Lumière Studio is a boutique photography house dedicated to the art of
+            authentic storytelling through imagery. Led by award-winning photographer Sophie Marlowe
+            and a curated team of visual artists, we've had the privilege of documenting over five
+            hundred weddings, hundreds of editorial campaigns, and countless personal milestones
+            across the globe.
+          </p>
+          <p>
+            We believe every frame is a chance to preserve a feeling — the quiet tenderness of a
+            glance, the jubilant explosion of a celebration, the serene beauty of an untouched
+            landscape. Our approach blends technical precision with an intuitive eye for emotion,
+            delivering images that transcend the ordinary and become treasured heirlooms.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid reveal">
+        <div class="stat-item">
+          <span class="stat-number" data-target="500" data-suffix="+">0+</span>
+          <span class="stat-label">Weddings</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="12" data-suffix=" Years">0 Years</span>
+          <span class="stat-label">Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="50" data-suffix="+">0+</span>
+          <span class="stat-label">Awards Won</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="1000" data-suffix="+">0+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────────── -->
+  <section id="services" class="section section-alt" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="services-title">Our Services</h2>
+        <span class="gold-line" aria-hidden="true"></span>
+        <p>Bespoke photography experiences crafted for every occasion</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Wedding -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="8" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="13" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 8V6a1 1 0 011-1h2l1-2h2l1 2h2a1 1 0 011 1v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Wedding Photography</h3>
+          <p>Timeless, romantic documentation of your most precious day — from intimate elopements to grand celebrations — told with artistry and heart.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Portrait -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="13" cy="9" r="4" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 24c0-4.97 4.03-9 9-9s9 4.03 9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Portrait Sessions</h3>
+          <p>Personal and family portraits that capture authentic connections and individual character — in-studio or on location, tailored to your vision.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Commercial -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="8" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 8V6a2 2 0 012-2h6a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="3" y1="15" x2="23" y2="15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Commercial &amp; Product</h3>
+          <p>High-impact imagery for brands, advertising, and e-commerce — crafted to elevate your visual identity and move audiences to act.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Event -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="3"  y1="11" x2="23" y2="11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="8"  y1="3"  x2="8"  y2="8"  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="18" y1="3"  x2="18" y2="8"  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="7"  y="15" width="4" height="4" rx="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Event Coverage</h3>
+          <p>Comprehensive documentation of corporate events, galas, launches, and private celebrations — every meaningful moment captured with precision.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Fashion -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="13,3 15.8,9.8 23,10.4 17.8,15 19.5,22 13,18.4 6.5,22 8.2,15 3,10.4 10.2,9.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Fashion &amp; Editorial</h3>
+          <p>Bold, conceptual editorial photography for fashion labels, magazines, and creative agencies — where aesthetic vision meets technical excellence.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Retouching -->
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 22l5-5 10-10a2 2 0 00-3-3L6 14l-2 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="14" y1="6" x2="20" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="21" cy="5" r="2" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h3>Photo Editing &amp; Retouching</h3>
+          <p>Professional post-production and retouching services — color grading, skin retouching, compositing, and restoration to achieve pixel-perfect results.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polyline points="3,7 11,7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="7,3 11,7 7,11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+      </div><!-- /.services-grid -->
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────────── -->
+  <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="testimonials-title">What Our Clients Say</h2>
+        <span class="gold-line" aria-hidden="true"></span>
+        <p>Stories of moments we've had the honour of preserving</p>
+      </div>
+
+      <div class="testimonial-carousel" role="region" aria-label="Client testimonials">
+        <div class="testimonial-track" aria-live="polite">
+
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card" role="group" aria-label="Testimonial 1 of 4">
+            <div class="testimonial-inner">
+              <div class="quote-icon" aria-hidden="true">"</div>
+              <div class="stars" aria-label="5 stars">
+                <!-- star x5 -->
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+              </div>
+              <blockquote>
+                "Sophie and her team were nothing short of extraordinary. Our wedding photos are breathtaking — they captured every emotion, every glance, every stolen moment with an artistry that left us speechless. We've received so many compliments. Lumière Studio is truly in a class of their own."
+              </blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Sarah &amp; James Thornton</span>
+                <span class="author-event">Wedding — June 2025, Lake Como, Italy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card" role="group" aria-label="Testimonial 2 of 4">
+            <div class="testimonial-inner">
+              <div class="quote-icon" aria-hidden="true">"</div>
+              <div class="stars" aria-label="5 stars">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+              </div>
+              <blockquote>
+                "We hired Lumière Studio for our brand campaign and the results exceeded every expectation. The images are sophisticated, on-brand, and genuinely compelling. Their ability to understand our vision and translate it into stunning visuals is a rare and remarkable skill."
+              </blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Marcus Chen</span>
+                <span class="author-event">Commercial Campaign — Arête Atelier, Spring 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card" role="group" aria-label="Testimonial 3 of 4">
+            <div class="testimonial-inner">
+              <div class="quote-icon" aria-hidden="true">"</div>
+              <div class="stars" aria-label="5 stars">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+              </div>
+              <blockquote>
+                "My portrait session with Lumière Studio was a transformative experience. I walked in nervous and walked out feeling truly seen. The photos captured something in me I didn't know could be photographed — a quiet confidence I'll carry with me always. Absolutely magical."
+              </blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Isabelle Fontaine</span>
+                <span class="author-event">Portrait Session — October 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card" role="group" aria-label="Testimonial 4 of 4">
+            <div class="testimonial-inner">
+              <div class="quote-icon" aria-hidden="true">"</div>
+              <div class="stars" aria-label="5 stars">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="9,1 11.5,6.5 17.5,7.3 13,11.6 14.2,17.5 9,14.6 3.8,17.5 5,11.6 0.5,7.3 6.5,6.5"/></svg>
+              </div>
+              <blockquote>
+                "We entrusted Lumière Studio with our annual gala, a 500-person fundraising event, and they delivered beyond all expectations. The team was invisible yet omnipresent — capturing every authentic moment without interruption. The gallery they delivered tells the story of the night perfectly."
+              </blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Victoria &amp; David Hargrove</span>
+                <span class="author-event">Annual Gala — The Hargrove Foundation, March 2025</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.testimonial-track -->
+      </div><!-- /.testimonial-carousel -->
+
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="testi-prev" aria-label="Previous testimonial">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polyline points="10,2 4,8 10,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="carousel-dots" role="tablist" aria-label="Testimonial navigation dots">
+          <button class="dot active" role="tab" aria-label="Testimonial 1" aria-selected="true"></button>
+          <button class="dot" role="tab" aria-label="Testimonial 2" aria-selected="false"></button>
+          <button class="dot" role="tab" aria-label="Testimonial 3" aria-selected="false"></button>
+          <button class="dot" role="tab" aria-label="Testimonial 4" aria-selected="false"></button>
+        </div>
+        <button class="carousel-btn" id="testi-next" aria-label="Next testimonial">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polyline points="6,2 12,8 6,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────── -->
+  <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 id="contact-title">Get In Touch</h2>
+        <span class="gold-line" aria-hidden="true"></span>
+        <p>Let's create something extraordinary together</p>
+      </div>
+
+      <div class="contact-inner">
+
+        <!-- Form -->
+        <div class="contact-form-wrap reveal-left">
+          <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Full Name</label>
+                <input id="f-name" name="name" type="text" placeholder="Sophie Marlowe" autocomplete="name" />
+                <span class="field-error" role="alert">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email Address</label>
+                <input id="f-email" name="email" type="email" placeholder="hello@example.com" autocomplete="email" />
+                <span class="field-error" role="alert">Please enter a valid email.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-phone">Phone <span style="opacity:.5;font-weight:400">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-event">Event Type</label>
+                <select id="f-event" name="event_type">
+                  <option value="">Select event type…</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Portrait">Portrait Session</option>
+                  <option value="Commercial">Commercial &amp; Product</option>
+                  <option value="Event">Event Coverage</option>
+                  <option value="Fashion">Fashion &amp; Editorial</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" role="alert">Please select an event type.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="f-message">Your Message</label>
+              <textarea id="f-message" name="message" placeholder="Tell us about your event, preferred dates, and any special requests…"></textarea>
+              <span class="field-error" role="alert">Please enter a message (at least 10 characters).</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Info Sidebar -->
+        <div class="contact-info reveal-right">
+          <h3>Studio Information</h3>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1 3a1 1 0 01-.24 1.05L7.5 9.2a13.07 13.07 0 005.3 5.3l1.46-1.5a1 1 0 011.05-.24l3 1a1 1 0 01.69.95V17a2 2 0 01-2 2A16 16 0 013 3v2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h4>Phone</h4>
+              <p>+1 (212) 555-0187</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <polyline points="2,4 10,12 18,4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h4>Email</h4>
+              <p>hello@lumierestudio.com</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2a6 6 0 016 6c0 4-6 10-6 10S4 12 4 8a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h4>Address</h4>
+              <p>48 W 25th St, Floor 5<br/>New York, NY 10010</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+                <polyline points="10,5 10,10 14,12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="info-text">
+              <h4>Business Hours</h4>
+              <p>Monday – Friday: 9:00 AM – 7:00 PM<br/>Saturday: 10:00 AM – 5:00 PM<br/>Sunday: By appointment only</p>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="map-placeholder" role="img" aria-label="Studio location map">
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-73.9965%2C40.7430%2C-73.9865%2C40.7490&amp;layer=mapnik&amp;marker=40.7460%2C-73.9915"
+              title="Lumière Studio location map"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+        </div><!-- /.contact-info -->
+      </div><!-- /.contact-inner -->
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo" aria-label="Lumière Studio">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" stroke="#c9a96e" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="8"  stroke="#c9a96e" stroke-width="1.5"/>
+            <line x1="18" y1="1"  x2="14" y2="10" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="35" y1="18" x2="26" y2="14" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="18" y1="35" x2="22" y2="26" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="1"  y1="18" x2="10" y2="22" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="30" y1="6"  x2="22" y2="13" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="30" y1="30" x2="23" y2="23" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="6"  y1="30" x2="14" y2="23" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="6"  y1="6"  x2="13" y2="13" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Lumière Studio
+        </a>
+        <p>Fine art photography for life's most beautiful moments — crafted with passion, delivered with excellence.</p>
+        <div class="social-links" aria-label="Social media">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <!-- Pinterest -->
+          <a href="#" class="social-link" aria-label="Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.63 7.88 6.38 9.39-.09-.77-.17-1.95.04-2.79.18-.72 1.21-5.13 1.21-5.13s-.31-.62-.31-1.54c0-1.44.84-2.52 1.87-2.52.88 0 1.31.66 1.31 1.46 0 .89-.57 2.22-.86 3.46-.24 1.03.51 1.88 1.52 1.88 1.82 0 3.22-1.92 3.22-4.7 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.82.76 2.34a.3.3 0 01.07.28c-.08.32-.25 1.03-.28 1.17-.04.18-.13.22-.31.13-1.17-.54-1.9-2.26-1.9-3.63 0-2.96 2.15-5.68 6.2-5.68 3.26 0 5.79 2.32 5.79 5.42 0 3.23-2.04 5.83-4.87 5.83-.95 0-1.85-.5-2.16-1.08l-.59 2.19c-.21.82-.78 1.84-1.16 2.46.87.27 1.8.42 2.75.42 5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="social-link" aria-label="X (Twitter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul role="list">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul role="list">
+          <li><a href="#services">Wedding Photography</a></li>
+          <li><a href="#services">Portrait Sessions</a></li>
+          <li><a href="#services">Commercial &amp; Product</a></li>
+          <li><a href="#services">Event Coverage</a></li>
+          <li><a href="#services">Fashion &amp; Editorial</a></li>
+          <li><a href="#services">Photo Retouching</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /.footer-inner -->
+
+    <div class="footer-bottom">
+      <p>© 2026 Lumière Studio. All rights reserved.</p>
+      <button id="back-to-top" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="3,10 8,4 13,10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to top
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
